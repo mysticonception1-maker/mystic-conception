@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mystic Conception — Plans de construction sur mesure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-deep:#122234;
+  --blue-blueprint:#1B3A5C;
+  --blue-mid:#28527D;
+  --line-white:#E8F1F8;
+  --line-soft:#9FC3DE;
+  --paper:#F2EEE3;
+  --paper-dark:#E7DFC9;
+  --ink:#1E2530;
+  --ink-soft:#4B5563;
+  --brick:#B5502F;
+  --brick-dark:#963F23;
+  --brass:#C79A2E;
+  --white:#FFFFFF;
+  --radius:2px;
+  --shadow:0 12px 30px rgba(18,34,52,0.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.55;
+}
+h1,h2,h3,h4{
+  font-family:'Fraunces',serif;
+  margin:0 0 .4em 0;
+  color:var(--blue-deep);
+  letter-spacing:-.01em;
+}
+p{margin:0 0 1em 0;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+.container{max-width:1160px;margin:0 auto;padding:0 28px;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--brick);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--brick);display:inline-block;}
+section{padding:96px 0;}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 26px;
+  border-radius:var(--radius);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--brick);color:var(--white);}
+.btn-primary:hover{background:var(--brick-dark);box-shadow:0 10px 20px rgba(181,80,47,.28);}
+.btn-outline{background:transparent;color:var(--blue-deep);border-color:var(--blue-deep);}
+.btn-outline:hover{background:var(--blue-deep);color:var(--white);}
+.btn-ghost{background:var(--blue-blueprint);color:var(--white);}
+.btn-ghost:hover{background:var(--blue-deep);}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none !important;box-shadow:none !important;}
+
+/* ---------- HEADER ---------- */
+.topbar{background:var(--blue-deep);color:var(--line-white);font-family:'IBM Plex Mono',monospace;font-size:12px;}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;padding:8px 28px;flex-wrap:wrap;gap:6px;}
+.topbar span{opacity:.85;}
+header.main-nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(242,238,227,.96);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(18,34,52,.12);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;}
+.logo{display:flex;flex-direction:column;line-height:1;}
+.logo .name{font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--blue-deep);}
+.logo .tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--brick);text-transform:uppercase;margin-top:3px;}
+nav.links{display:flex;gap:32px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;}
+nav.links a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .15s;}
+nav.links a:hover{border-color:var(--brick);}
+.nav-cta{display:flex;gap:10px;}
+.burger{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--blue-deep);}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:radial-gradient(circle at 78% 15%, var(--blue-mid) 0%, var(--blue-blueprint) 45%, var(--blue-deep) 100%);
+  color:var(--line-white);
+  padding:90px 0 60px;
+  position:relative;
+  overflow:hidden;
+}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;}
+.hero h1{color:var(--white);font-size:clamp(34px,4.6vw,58px);line-height:1.04;margin-bottom:22px;}
+.hero p.lead{color:var(--line-soft);font-size:18px;max-width:480px;}
+.hero .eyebrow{color:var(--brass);}
+.hero .eyebrow::before{background:var(--brass);}
+.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap;}
+.hero-stats div{border-left:2px solid rgba(232,241,248,.25);padding-left:14px;}
+.hero-stats .num{font-family:'Fraunces',serif;font-size:26px;color:var(--white);font-weight:700;}
+.hero-stats .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--line-soft);text-transform:uppercase;letter-spacing:.06em;}
+.blueprint-wrap{position:relative;}
+.blueprint-wrap svg{width:100%;height:auto;overflow:visible;}
+.blueprint-wrap .frame-label{position:absolute;bottom:-30px;right:0;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--line-soft);letter-spacing:.08em;}
+.draw-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s ease forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.dim-text{opacity:0;animation:fadein .6s ease forwards;animation-delay:2.2s;}
+@keyframes fadein{to{opacity:1;}}
+
+/* ---------- PILLARS ---------- */
+.pillars{background:var(--paper);}
+.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;}
+.pillar-card{
+  background:var(--white);
+  border:1px solid rgba(18,34,52,.1);
+  padding:32px 26px;
+  border-radius:var(--radius);
+  transition:box-shadow .2s ease, transform .2s ease;
+}
+.pillar-card:hover{box-shadow:var(--shadow);transform:translateY(-4px);}
+.pillar-card .icon{width:44px;height:44px;color:var(--brick);margin-bottom:18px;}
+.pillar-card h3{font-size:19px;}
+.pillar-card ul{margin:14px 0 0;padding-left:18px;color:var(--ink-soft);font-size:14.5px;}
+.pillar-card li{margin-bottom:4px;}
+
+/* ---------- CATALOGUE ---------- */
+.catalogue{background:var(--paper-dark);}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:38px;}
+.filters{display:flex;gap:8px;flex-wrap:wrap;}
+.filter-btn{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;
+  padding:9px 16px;border:1px solid var(--blue-deep);border-radius:20px;background:transparent;cursor:pointer;color:var(--blue-deep);
+}
+.filter-btn.active{background:var(--blue-deep);color:var(--white);}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+.model-card{
+  background:var(--white);border:1px solid rgba(18,34,52,.1);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.model-thumb{
+  aspect-ratio:4/3;background:var(--blue-blueprint);
+  display:flex;align-items:center;justify-content:center;color:var(--line-soft);position:relative;
+}
+.model-thumb svg{width:62%;height:62%;}
+.model-thumb .tag3d{position:absolute;top:10px;right:10px;font-family:'IBM Plex Mono',monospace;font-size:9px;background:rgba(0,0,0,.35);color:var(--white);padding:3px 7px;border-radius:10px;letter-spacing:.06em;}
+.model-body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column;}
+.model-body h4{font-size:16px;margin-bottom:6px;}
+.model-body .cat{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--brick);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+.model-body .price{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px dashed rgba(18,34,52,.15);}
+.model-body .price .from{font-size:11px;color:var(--ink-soft);}
+.model-body .price .val{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--blue-deep);}
+.model-body .choose-btn{margin-top:12px;width:100%;justify-content:center;}
+
+/* ---------- PROCESS ---------- */
+.process{background:var(--paper);}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px;}
+.process-step{position:relative;padding:26px 20px;background:var(--white);border:1px solid rgba(18,34,52,.1);}
+.process-step .num{font-family:'Fraunces',serif;font-size:34px;color:var(--brass);font-weight:700;line-height:1;margin-bottom:14px;}
+.process-step h4{font-size:16px;}
+.process-step p{font-size:13.5px;color:var(--ink-soft);margin-bottom:0;}
+
+.materials{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px;align-items:start;}
+.mat-list{display:flex;flex-direction:column;gap:18px;}
+.mat-item{display:flex;gap:16px;align-items:flex-start;}
+.mat-item .dot{width:10px;height:10px;background:var(--brick);margin-top:7px;flex-shrink:0;border-radius:50%;}
+.mat-item h4{font-size:15.5px;margin-bottom:3px;}
+.mat-item p{font-size:13.5px;color:var(--ink-soft);margin-bottom:0;}
+.chantier-list{list-style:none;margin:0;padding:0;counter-reset:ch;}
+.chantier-list li{counter-increment:ch;position:relative;padding:14px 0 14px 44px;border-bottom:1px solid rgba(18,34,52,.1);font-size:14px;}
+.chantier-list li::before{content:counter(ch);position:absolute;left:0;top:12px;width:26px;height:26px;border:1px solid var(--blue-deep);color:var(--blue-deep);font-family:'IBM Plex Mono',monospace;font-size:12px;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+
+/* ---------- COMMANDE (wizard) ---------- */
+.commande{background:var(--blue-deep);color:var(--line-white);}
+.commande .eyebrow{color:var(--brass);}
+.commande .eyebrow::before{background:var(--brass);}
+.commande h2{color:var(--white);}
+.wizard{background:var(--paper);color:var(--ink);border-radius:var(--radius);margin-top:40px;box-shadow:var(--shadow);overflow:hidden;}
+.wizard-progress{display:flex;background:var(--paper-dark);}
+.wizard-progress .wp-step{flex:1;padding:14px 10px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);border-bottom:3px solid transparent;}
+.wizard-progress .wp-step.active{color:var(--blue-deep);border-color:var(--brick);font-weight:600;background:var(--paper);}
+.wizard-progress .wp-step.done{color:var(--blue-deep);}
+.wizard-body{padding:40px;}
+.step-panel{display:none;}
+.step-panel.active{display:block;animation:fadein .35s ease;}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px;}
+.choice-card{
+  border:1.5px solid rgba(18,34,52,.18);padding:20px;cursor:pointer;border-radius:var(--radius);
+  transition:border-color .15s, background .15s;background:var(--white);
+}
+.choice-card:hover{border-color:var(--blue-mid);}
+.choice-card.selected{border-color:var(--brick);background:#FBEFE9;}
+.choice-card h4{font-size:15px;margin-bottom:4px;}
+.choice-card p{font-size:12.5px;color:var(--ink-soft);margin:0;}
+.subtype-list{display:flex;flex-direction:column;gap:10px;margin-top:20px;max-height:420px;overflow:auto;padding-right:6px;}
+.subtype-row{
+  display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(18,34,52,.15);
+  padding:14px 16px;border-radius:var(--radius);cursor:pointer;background:var(--white);
+}
+.subtype-row:hover{border-color:var(--blue-mid);}
+.subtype-row.selected{border-color:var(--brick);background:#FBEFE9;}
+.subtype-row .name{font-size:14px;}
+.subtype-row .base{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+.finition-group{display:flex;gap:10px;margin-top:22px;}
+.finition-opt{flex:1;text-align:center;padding:12px;border:1.5px solid rgba(18,34,52,.18);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;border-radius:var(--radius);}
+.finition-opt.selected{border-color:var(--brass);background:#FBF4E1;color:var(--blue-deep);font-weight:600;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;}
+.form-field{display:flex;flex-direction:column;gap:6px;}
+.form-field.full{grid-column:1/-1;}
+.form-field label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);}
+.form-field input, .form-field select{
+  padding:12px 14px;border:1px solid rgba(18,34,52,.2);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;background:var(--white);color:var(--ink);
+}
+.form-field input:focus, .form-field select:focus{outline:2px solid var(--blue-mid);outline-offset:1px;}
+.file-drop{border:1.5px dashed rgba(18,34,52,.3);padding:20px;text-align:center;border-radius:var(--radius);font-size:13px;color:var(--ink-soft);cursor:pointer;}
+.file-drop.has-file{border-color:var(--brick);color:var(--brick);}
+.wizard-nav{display:flex;justify-content:space-between;padding:22px 40px;border-top:1px solid rgba(18,34,52,.1);background:var(--paper-dark);}
+.recap-box{background:var(--white);border:1px solid rgba(18,34,52,.15);padding:26px;border-radius:var(--radius);}
+.recap-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(18,34,52,.15);font-size:14px;}
+.recap-row:last-child{border:none;}
+.recap-row .k{color:var(--ink-soft);}
+.recap-row .v{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+.total-box{margin-top:18px;padding:20px;background:var(--blue-deep);color:var(--white);border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;}
+.total-box .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--line-soft);}
+.total-box .amt{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--brass);}
+.hint{font-size:12px;color:var(--ink-soft);margin-top:8px;}
+.error-msg{color:var(--brick);font-size:12.5px;margin-top:10px;display:none;}
+
+/* ---------- PAIEMENT ---------- */
+.paiement{background:var(--paper);}
+.pay-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start;}
+.pay-card{background:var(--white);border:1px solid rgba(18,34,52,.12);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);}
+.operator-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0;}
+.operator{border:1.5px solid rgba(18,34,52,.18);padding:16px 8px;text-align:center;border-radius:var(--radius);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+.operator.selected{border-color:var(--brick);background:#FBEFE9;}
+.operator .dotc{width:16px;height:16px;border-radius:50%;margin:0 auto 8px;}
+.amount-toggle{display:flex;gap:10px;margin:18px 0;}
+.amt-opt{flex:1;padding:12px;border:1.5px solid rgba(18,34,52,.18);text-align:center;border-radius:var(--radius);cursor:pointer;font-size:13px;}
+.amt-opt.selected{border-color:var(--blue-mid);background:#EAF1F7;}
+.amt-opt .big{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--blue-deep);display:block;margin-top:4px;}
+.pay-summary{background:var(--blue-deep);color:var(--line-white);border-radius:var(--radius);padding:34px;}
+.pay-summary .amt{font-family:'Fraunces',serif;font-size:40px;color:var(--brass);font-weight:700;margin:10px 0 22px;}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.confirm-box{display:none;text-align:center;padding:20px 0;}
+.confirm-box .check{width:64px;height:64px;border-radius:50%;background:var(--brass);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+.confirm-box .ref{font-family:'IBM Plex Mono',monospace;background:var(--paper-dark);display:inline-block;padding:8px 16px;border-radius:20px;margin-top:10px;font-size:13px;}
+.demo-note{margin-top:22px;font-size:12px;color:var(--ink-soft);border-left:3px solid var(--brass);padding:10px 14px;background:#FBF4E1;}
+
+/* ---------- CONTACT / FOOTER ---------- */
+.contact{background:var(--paper-dark);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px;}
+.contact-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px;}
+.contact-item .ic{width:20px;height:20px;color:var(--brick);flex-shrink:0;margin-top:2px;}
+.contact-item h4{font-size:14px;margin-bottom:2px;}
+.contact-item p{font-size:13.5px;color:var(--ink-soft);margin:0;}
+footer{background:var(--blue-deep);color:var(--line-soft);padding:36px 0;font-size:12.5px;}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+@media (max-width:900px){
+  .hero .container{grid-template-columns:1fr;}
+  .pillar-grid{grid-template-columns:1fr;}
+  .process-steps{grid-template-columns:1fr 1fr;}
+  .materials{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .pay-wrap{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  nav.links{display:none;}
+  .burger{display:block;}
+  .choice-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>Prestation en conception et suivi de projets de construction</span>
+    <span>+229 979 263 99 · mysticonception1@gmail.com</span>
+  </div>
+</div>
+
+<header class="main-nav">
+  <div class="nav-inner container">
+    <div class="logo">
+      <span class="name">MYSTIC CONCEPTION</span>
+      <span class="tag">Plans &amp; suivi de chantiers</span>
+    </div>
+    <nav class="links">
+      <a href="#accueil">Accueil</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#comment-ca-marche">Démarche</a>
+      <a href="#commande">Commande</a>
+      <a href="#paiement">Paiement</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#commande" class="btn btn-primary">Commander un plan</a>
+    </div>
+    <button class="burger" onclick="document.querySelector('nav.links').style.display = document.querySelector('nav.links').style.display==='flex'?'none':'flex'">☰</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil">
+  <div class="container">
+    <div class="hero-text">
+      <div class="eyebrow">Bureau d'études &amp; conception</div>
+      <h1>Votre projet de construction, dessiné avec précision.</h1>
+      <p class="lead">Mystic Conception conçoit des plans architecturaux sur mesure — de la maison individuelle au bâtiment institutionnel — et vous accompagne du dessin jusqu'au chantier.</p>
+      <div class="hero-actions">
+        <a href="#catalogue" class="btn btn-primary">Voir le catalogue</a>
+        <a href="#commande" class="btn btn-outline" style="border-color:var(--line-white);color:var(--line-white);">Remplir une fiche de commande</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">3</div><div class="lbl">Familles de bâtiments</div></div>
+        <div><div class="num">25+</div><div class="lbl">Modèles de plans</div></div>
+        <div><div class="num">100%</div><div class="lbl">Sur mesure</div></div>
+      </div>
+    </div>
+    <div class="blueprint-wrap">
+      <svg viewBox="0 0 460 400" fill="none">
+        <rect x="30" y="30" width="400" height="340" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
+        <path class="draw-line" d="M60 70 H340 V330 H60 Z" stroke="var(--line-white)" stroke-width="3"/>
+        <path class="draw-line" d="M200 70 V180 M60 180 H340 M270 180 V330" stroke="var(--line-white)" stroke-width="2"/>
+        <path class="draw-line" d="M60 250 H200" stroke="var(--line-white)" stroke-width="2"/>
+        <rect class="draw-line" x="150" y="230" width="50" height="20" stroke="var(--line-soft)" stroke-width="1.5"/>
+        <path class="draw-line" d="M300 180 L330 150" stroke="var(--brass)" stroke-width="2"/>
+        <text class="dim-text mono" x="140" y="125" fill="var(--line-soft)" font-size="11">CHAMBRE 1</text>
+        <text class="dim-text mono" x="80" y="215" fill="var(--line-soft)" font-size="11">CHAMBRE 2</text>
+        <text class="dim-text mono" x="285" y="125" fill="var(--line-soft)" font-size="11">SÉJOUR</text>
+        <text class="dim-text mono" x="290" y="260" fill="var(--line-soft)" font-size="11">CUISINE</text>
+        <text class="dim-text mono" x="90" y="300" fill="var(--line-soft)" font-size="11">SALLE D'EAU</text>
+        <text class="dim-text mono" x="30" y="55" fill="var(--brass)" font-size="10">8.40 m</text>
+        <text class="dim-text mono" x="345" y="205" fill="var(--brass)" font-size="10" transform="rotate(90 345 205)">7.20 m</text>
+      </svg>
+      <div class="frame-label mono">PL-014 · ÉCH. 1/100 · MYSTIC CONCEPTION</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PILLARS ============ -->
+<section class="pillars">
+  <div class="container">
+    <div class="eyebrow">Ce que nous concevons</div>
+    <h2>Trois familles de bâtiments, un même souci du détail</h2>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11L12 3l9 8M5 10v10h14V10"/></svg>
+        <h3>Bâtiments résidentiels</h3>
+        <p style="color:var(--ink-soft);font-size:14px;">Logements pensés pour la vie de famille et l'habitat collectif.</p>
+        <ul>
+          <li>Logements individuels — maisons isolées ou mitoyennes</li>
+          <li>Logements collectifs — immeubles, résidences partagées</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 11h.01M15 11h.01M9 15h.01M15 15h.01"/></svg>
+        <h3>Bâtiments commerciaux et tertiaires</h3>
+        <p style="color:var(--ink-soft);font-size:14px;">Des espaces de travail et de commerce efficaces et accueillants.</p>
+        <ul>
+          <li>Bureaux — espaces de travail, tours d'affaires</li>
+          <li>Commerces — boutiques, centres commerciaux, hôtels</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V10l5 3V9l5 3V6l5 3v12H3z"/></svg>
+        <h3>Bâtiments industriels et institutionnels</h3>
+        <p style="color:var(--ink-soft);font-size:14px;">Des infrastructures robustes pour la production et le service public.</p>
+        <ul>
+          <li>Usines et entrepôts — production, stockage</li>
+          <li>Établissements publics — écoles, hôpitaux, administrations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOGUE ============ -->
+<section class="catalogue" id="catalogue">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Catalogue</div>
+        <h2>Choisissez un modèle de plan</h2>
+      </div>
+      <div class="filters" id="catalogFilters"></div>
+    </div>
+    <div class="model-grid" id="modelGrid"></div>
+  </div>
+</section>
+
+<!-- ============ COMMENT CA MARCHE ============ -->
+<section class="process" id="comment-ca-marche">
+  <div class="container">
+    <div class="eyebrow">Démarche</div>
+    <h2>Comment se déroule votre commande</h2>
+    <div class="process-steps">
+      <div class="process-step"><div class="num">01</div><h4>Choisissez votre plan</h4><p>Parcourez le catalogue ou décrivez votre projet dans la fiche de commande.</p></div>
+      <div class="process-step"><div class="num">02</div><h4>Renseignez vos dimensions</h4><p>Indiquez les dimensions de votre parcelle — le plan topographique est un plus.</p></div>
+      <div class="process-step"><div class="num">03</div><h4>Payez l'avance</h4><p>Réglez l'avance en toute sécurité par Mobile Money (MTN, Moov, Celtiis Cash).</p></div>
+      <div class="process-step"><div class="num">04</div><h4>Recevez votre dossier</h4><p>Votre dossier de plans est validé et livré au délai convenu.</p></div>
+    </div>
+
+    <div class="materials">
+      <div>
+        <h3 style="margin-top:50px;">Matériaux couramment utilisés</h3>
+        <div class="mat-list">
+          <div class="mat-item"><span class="dot"></span><div><h4>Béton</h4><p>Fondations, poteaux et dalles — la base de la résistance structurelle.</p></div></div>
+          <div class="mat-item"><span class="dot"></span><div><h4>Bois</h4><p>Charpentes, coffrages et finitions intérieures pour la chaleur et la souplesse.</p></div></div>
+          <div class="mat-item"><span class="dot"></span><div><h4>Métal</h4><p>Ossatures, hangars et bardages pour les grandes portées industrielles.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:50px;">Grandes étapes d'un chantier</h3>
+        <ol class="chantier-list">
+          <li>Terrassement et implantation</li>
+          <li>Fondations et soubassement</li>
+          <li>Élévation des murs</li>
+          <li>Charpente et toiture</li>
+          <li>Finitions et livraison</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMANDE (WIZARD) ============ -->
+<section class="commande" id="commande">
+  <div class="container">
+    <div class="eyebrow">Fiche de commande en ligne</div>
+    <h2>Configurez votre projet</h2>
+    <p style="color:var(--line-soft);max-width:560px;">Le même formulaire que notre fiche de commande papier — en version numérique, avec un prix estimé instantané.</p>
+
+    <div class="wizard">
+      <div class="wizard-progress" id="wizardProgress"></div>
+      <div class="wizard-body">
+
+        <!-- STEP 1 -->
+        <div class="step-panel" data-step="1">
+          <h3>1. Quelle famille de bâtiment ?</h3>
+          <p class="hint">Sélectionnez la catégorie qui correspond à votre projet.</p>
+          <div class="choice-grid" id="categoryChoices"></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-panel" data-step="2">
+          <h3>2. Choisissez le modèle précis</h3>
+          <p class="hint" id="step2Hint">Sélectionnez un type de bâtiment dans la liste.</p>
+          <div class="subtype-list" id="subtypeList"></div>
+          <div id="finitionWrap" style="display:none;">
+            <p class="hint" style="margin-top:20px;">Niveau de finition</p>
+            <div class="finition-group" id="finitionGroup"></div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-panel" data-step="3">
+          <h3>3. Dimensions de la propriété</h3>
+          <p class="hint">Connaître les dimensions du terrain nous permet d'ajuster le plan — le plan topographique est recommandé.</p>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="dimL">Longueur du terrain (m)</label>
+              <input type="number" id="dimL" min="1" placeholder="ex : 20">
+            </div>
+            <div class="form-field">
+              <label for="dimW">Largeur du terrain (m)</label>
+              <input type="number" id="dimW" min="1" placeholder="ex : 15">
+            </div>
+            <div class="form-field full">
+              <label>Superficie calculée</label>
+              <div class="mono" id="superficieOut" style="padding:12px 14px;background:var(--paper-dark);border-radius:2px;">— m²</div>
+            </div>
+            <div class="form-field full">
+              <label>Plan topographique (optionnel)</label>
+              <div class="file-drop" id="fileDrop" onclick="document.getElementById('topoFile').click()">Cliquez pour joindre un fichier (PDF, JPG, PNG)</div>
+              <input type="file" id="topoFile" style="display:none;" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-panel" data-step="4">
+          <h3>4. Vos informations</h3>
+          <div class="form-grid">
+            <div class="form-field"><label for="cliNom">Nom et prénoms</label><input id="cliNom" placeholder="Mr / Mme ..."></div>
+            <div class="form-field"><label for="cliTel">Téléphone</label><input id="cliTel" placeholder="+229 ..."></div>
+            <div class="form-field"><label for="cliMail">Email</label><input id="cliMail" type="email" placeholder="vous@exemple.com"></div>
+            <div class="form-field"><label for="cliVille">Ville / Commune</label><input id="cliVille" placeholder="ex : Abomey-Calavi"></div>
+            <div class="form-field full"><label for="cliAdresse">Adresse du terrain</label><input id="cliAdresse" placeholder="Quartier, repère..."></div>
+            <div class="form-field"><label for="cliDelai">Délai souhaité</label>
+              <select id="cliDelai">
+                <option value="Standard (10-15 jours)">Standard (10–15 jours)</option>
+                <option value="Urgent (5-7 jours)">Urgent (5–7 jours)</option>
+              </select>
+            </div>
+          </div>
+          <div class="error-msg" id="step4Error">Merci de renseigner au minimum votre nom et votre téléphone.</div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step-panel" data-step="5">
+          <h3>5. Récapitulatif de votre commande</h3>
+          <div class="recap-box" id="recapBox"></div>
+          <div class="total-box">
+            <div><div class="lbl">Avance à verser (30%)</div><div class="amt" id="recapAvance">0 FCFA</div></div>
+            <div style="text-align:right;"><div class="lbl">Prix total estimé</div><div class="mono" id="recapTotal" style="font-size:15px;">0 FCFA</div></div>
+          </div>
+          <p class="hint">Les prix sont indicatifs. Le devis définitif vous sera confirmé par notre technicien avant validation.</p>
+        </div>
+
+      </div>
+      <div class="wizard-nav">
+        <button class="btn btn-outline" id="btnPrev" onclick="wizardPrev()">← Précédent</button>
+        <button class="btn btn-ghost" id="btnNext" onclick="wizardNext()">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAIEMENT ============ -->
+<section class="paiement" id="paiement">
+  <div class="container">
+    <div class="eyebrow">Paiement sécurisé</div>
+    <h2>Réglez votre avance par Mobile Money</h2>
+
+    <div class="pay-wrap">
+      <div class="pay-card">
+        <h4 style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);">Opérateur</h4>
+        <div class="operator-grid" id="operatorGrid"></div>
+
+        <h4 style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-top:24px;">Montant à payer</h4>
+        <div class="amount-toggle" id="amountToggle"></div>
+
+        <div class="form-field" style="margin-top:18px;">
+          <label for="payTel">Numéro Mobile Money</label>
+          <input id="payTel" placeholder="+229 XX XX XX XX">
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px;" onclick="processPayment()">
+          <span id="payBtnLabel">Payer maintenant</span>
+          <span class="spinner" id="paySpinner"></span>
+        </button>
+        <div class="demo-note">Démonstration : cette page simule le paiement Mobile Money. Une intégration réelle nécessite un raccordement aux API MTN MoMo / Moov Money côté serveur.</div>
+      </div>
+
+      <div class="pay-summary">
+        <div id="paySummaryDefault">
+          <div class="eyebrow" style="color:var(--brass);">Résumé</div>
+          <div style="font-size:14px;color:var(--line-soft);">Modèle sélectionné</div>
+          <div id="paySummaryModel" style="font-family:'Fraunces',serif;font-size:20px;color:var(--white);margin:6px 0 20px;">Aucun modèle choisi</div>
+          <div class="amt" id="paySummaryAmount">0 FCFA</div>
+          <p style="font-size:13px;color:var(--line-soft);">Complétez d'abord la fiche de commande ci-dessus pour générer un montant à payer.</p>
+        </div>
+        <div class="confirm-box" id="confirmBox">
+          <div class="check">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>
+          </div>
+          <h3 style="color:var(--white);">Paiement confirmé</h3>
+          <p style="color:var(--line-soft);">Un reçu vous a été envoyé par SMS et email.</p>
+          <div class="ref mono" id="payRef">REF-000000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="eyebrow">Nous contacter</div>
+    <h2>Une question sur votre projet ?</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.11 4.18 2 2 0 014.09 2h3a2 2 0 012 1.72c.12.9.34 1.78.66 2.61a2 2 0 01-.45 2.11L8.09 9.63a16 16 0 006.28 6.28l1.19-1.19a2 2 0 012.11-.45c.83.32 1.71.54 2.61.66A2 2 0 0122 16.92z"/></svg>
+          <div><h4>Téléphone</h4><p>+229 979 263 99</p></div>
+        </div>
+        <div class="contact-item">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+          <div><h4>Email</h4><p>mysticonception1@gmail.com</p></div>
+        </div>
+        <div class="contact-item">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-6.5 8-12a8 8 0 10-16 0c0 5.5 8 12 8 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><h4>Zone d'intervention</h4><p>Bénin — Abomey-Calavi, Cotonou et environs</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="form-grid">
+          <div class="form-field full"><label for="ctNom">Nom</label><input id="ctNom" placeholder="Votre nom"></div>
+          <div class="form-field full"><label for="ctMsg">Message</label><input id="ctMsg" placeholder="Décrivez votre besoin"></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px;">Envoyer le message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>© 2026 Mystic Conception — Rodrigue K. MINAVOA</div>
+    <div class="mono">Site de démonstration — à connecter à votre backend et à vos API Mobile Money</div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   DONNÉES : catégories et modèles (basés sur la fiche PDF)
+   ========================================================= */
+const CATEGORIES = [
+  {id:'res_ind', label:'Logements individuels', group:'Résidentiel', desc:'Maisons isolées ou mitoyennes pour une seule famille.'},
+  {id:'res_col', label:'Logements collectifs', group:'Résidentiel', desc:"Immeubles d'appartements et résidences partagées."},
+  {id:'ter_bur', label:'Bureaux', group:'Tertiaire', desc:"Espaces de travail et tours d'affaires."},
+  {id:'ter_com', label:'Commerces & Hôtellerie', group:'Tertiaire', desc:'Boutiques, centres commerciaux, hôtels.'},
+  {id:'ind', label:'Usines & Entrepôts', group:'Industriel', desc:'Locaux de production et de stockage.'},
+  {id:'inst', label:'Établissements publics', group:'Institutionnel', desc:'Écoles, hôpitaux, bâtiments administratifs.'}
+];
+
+const MODELS = [
+  // Résidentiel individuel — Bâtiment local
+  {id:'m1',cat:'res_ind',label:"Entrée couchée simple",base:180000,fin:true},
+  {id:'m2',cat:'res_ind',label:"Entrée couchée + salle d'eau",base:220000,fin:true},
+  {id:'m3',cat:'res_ind',label:"Entrée couchée + salle d'eau + cuisine",base:260000,fin:true},
+  {id:'m4',cat:'res_ind',label:"Chambre + Séjour",base:280000,fin:true},
+  {id:'m5',cat:'res_ind',label:"2 Chambres + Séjour",base:380000,fin:true},
+  {id:'m6',cat:'res_ind',label:"3 Chambres + Séjour",base:480000,fin:true},
+  {id:'m7',cat:'res_ind',label:"4 Chambres + Séjour",base:580000,fin:true},
+  {id:'m8',cat:'res_ind',label:"Duplex",base:750000,fin:true},
+  {id:'m9',cat:'res_ind',label:"Bâtiment R+1",base:900000,fin:true},
+  {id:'m10',cat:'res_ind',label:"Bâtiment R+2",base:1150000,fin:true},
+  {id:'m11',cat:'res_ind',label:"Bâtiment R+3",base:1400000,fin:true},
+  {id:'m12',cat:'res_ind',label:"Bâtiment R+4",base:1650000,fin:true},
+  // Résidentiel collectif
+  {id:'m13',cat:'res_col',label:"Immeuble R+1 à R+4 (appartements)",base:2200000,fin:true},
+  {id:'m14',cat:'res_col',label:"Résidence partagée / Cité résidentielle",base:3200000,fin:true},
+  // Tertiaire bureaux
+  {id:'m15',cat:'ter_bur',label:"Bureau simple",base:650000,fin:true},
+  {id:'m16',cat:'ter_bur',label:"Tour de bureaux",base:4500000,fin:true},
+  // Tertiaire commerces
+  {id:'m17',cat:'ter_com',label:"Module de boutique",base:320000,fin:true},
+  {id:'m18',cat:'ter_com',label:"Centre commercial",base:5200000,fin:true},
+  {id:'m19',cat:'ter_com',label:"Complexe hôtelier",base:6000000,fin:true},
+  {id:'m20',cat:'ter_com',label:"Bar restaurant",base:1100000,fin:true},
+  // Industriel
+  {id:'m21',cat:'ind',label:"Usine",base:5500000,fin:false},
+  {id:'m22',cat:'ind',label:"Magasin de stockage",base:900000,fin:false},
+  {id:'m23',cat:'ind',label:"Hangar",base:750000,fin:false},
+  // Institutionnel
+  {id:'m24',cat:'inst',label:"Module de classe",base:850000,fin:false},
+  {id:'m25',cat:'inst',label:"Centre médical",base:3800000,fin:true},
+  {id:'m26',cat:'inst',label:"Bâtiment administratif",base:2600000,fin:true},
+  {id:'m27',cat:'inst',label:"Château d'eau",base:1900000,fin:false},
+  {id:'m28',cat:'inst',label:"Cabine de latrine",base:150000,fin:false},
+];
+
+const FINITIONS = [
+  {id:'simple',label:'Simple',mult:1},
+  {id:'classique',label:'Classique',mult:1.3},
+  {id:'chic',label:'Chic',mult:1.6}
+];
+
+const FCFA = n => new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' FCFA';
+
+/* =========================================================
+   ETAT
+   ========================================================= */
+let state = {
+  step:1,
+  category:null,
+  modelId:null,
+  finition:'classique',
+  dimL:null, dimW:null, hasFile:false,
+  client:{nom:'',tel:'',mail:'',ville:'',adresse:'',delai:'Standard (10-15 jours)'},
+  operator:null,
+  payMode:'avance'
+};
+
+/* =========================================================
+   CATALOGUE
+   ========================================================= */
+function renderCatalogFilters(){
+  const wrap = document.getElementById('catalogFilters');
+  const groups = ['Tous', ...new Set(CATEGORIES.map(c=>c.group))];
+  wrap.innerHTML = groups.map((g,i)=>`<button class="filter-btn ${i===0?'active':''}" data-group="${g}" onclick="filterCatalog('${g}',this)">${g}</button>`).join('');
+}
+function iconFor(catId){
+  if(catId.startsWith('res')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L12 3l9 8M5 10v10h14V10"/></svg>';
+  if(catId.startsWith('ter')) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V10l5 3V9l5 3V6l5 3v12H3z"/></svg>';
+}
+function renderModelGrid(filterGroup){
+  const grid = document.getElementById('modelGrid');
+  const list = MODELS.filter(m=>{
+    if(!filterGroup || filterGroup==='Tous') return true;
+    const cat = CATEGORIES.find(c=>c.id===m.cat);
+    return cat.group === filterGroup;
+  });
+  grid.innerHTML = list.map(m=>{
+    const cat = CATEGORIES.find(c=>c.id===m.cat);
+    return `<div class="model-card">
+      <div class="model-thumb">${iconFor(m.cat)}<span class="tag3d">Rendu 3D</span></div>
+      <div class="model-body">
+        <div class="cat">${cat.label}</div>
+        <h4>${m.label}</h4>
+        <div class="price"><span class="from">à partir de</span><span class="val">${FCFA(m.base)}</span></div>
+        <button class="btn btn-outline choose-btn" onclick="chooseFromCatalog('${m.id}')">Choisir ce plan</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterCatalog(group, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderModelGrid(group);
+}
+function chooseFromCatalog(modelId){
+  const model = MODELS.find(m=>m.id===modelId);
+  state.category = model.cat;
+  state.modelId = modelId;
+  state.step = 2;
+  renderCategoryChoices();
+  renderSubtypeList();
+  renderFinitionGroup();
+  goToStep(2);
+  document.getElementById('commande').scrollIntoView({behavior:'smooth'});
+}
+
+/* =========================================================
+   WIZARD
+   ========================================================= */
+const STEP_LABELS = ['Catégorie','Modèle','Dimensions','Client','Récapitulatif'];
+function renderWizardProgress(){
+  const wrap = document.getElementById('wizardProgress');
+  wrap.innerHTML = STEP_LABELS.map((l,i)=>{
+    const n=i+1;
+    let cls = n===state.step?'active':(n<state.step?'done':'');
+    return `<div class="wp-step ${cls}">${n}. ${l}</div>`;
+  }).join('');
+}
+function renderCategoryChoices(){
+  const wrap = document.getElementById('categoryChoices');
+  wrap.innerHTML = CATEGORIES.map(c=>`
+    <div class="choice-card ${state.category===c.id?'selected':''}" onclick="selectCategory('${c.id}')">
+      <h4>${c.label}</h4>
+      <p>${c.desc}</p>
+    </div>`).join('');
+}
+function selectCategory(id){
+  state.category = id;
+  state.modelId = null;
+  renderCategoryChoices();
+  renderSubtypeList();
+}
+function renderSubtypeList(){
+  const wrap = document.getElementById('subtypeList');
+  const hint = document.getElementById('step2Hint');
+  if(!state.category){ wrap.innerHTML=''; hint.textContent='Choisissez d\\'abord une famille de bâtiment à l\\'étape 1.'; return; }
+  const list = MODELS.filter(m=>m.cat===state.category);
+  const cat = CATEGORIES.find(c=>c.id===state.category);
+  hint.textContent = `Modèles disponibles pour : ${cat.label}`;
+  wrap.innerHTML = list.map(m=>`
+    <div class="subtype-row ${state.modelId===m.id?'selected':''}" onclick="selectModel('${m.id}')">
+      <span class="name">${m.label}</span>
+      <span class="base mono">${FCFA(m.base)}</span>
+    </div>`).join('');
+  renderFinitionGroup();
+}
+function selectModel(id){
+  state.modelId = id;
+  renderSubtypeList();
+}
+function renderFinitionGroup(){
+  const model = MODELS.find(m=>m.id===state.modelId);
+  const finWrap = document.getElementById('finitionWrap');
+  const group = document.getElementById('finitionGroup');
+  if(!model || !model.fin){ finWrap.style.display='none'; return; }
+  finWrap.style.display='block';
+  group.innerHTML = FINITIONS.map(f=>`
+    <div class="finition-opt ${state.finition===f.id?'selected':''}" onclick="selectFinition('${f.id}')">${f.label}</div>`).join('');
+}
+function selectFinition(id){
+  state.finition = id;
+  renderFinitionGroup();
+}
+function updateSuperficie(){
+  const l = parseFloat(document.getElementById('dimL').value)||0;
+  const w = parseFloat(document.getElementById('dimW').value)||0;
+  state.dimL=l; state.dimW=w;
+  document.getElementById('superficieOut').textContent = (l&&w) ? (l*w).toFixed(1)+' m²' : '— m²';
+}
+function computeTotal(){
+  const model = MODELS.find(m=>m.id===state.modelId);
+  if(!model) return 0;
+  const mult = model.fin ? (FINITIONS.find(f=>f.id===state.finition)||{mult:1}).mult : 1;
+  return model.base * mult;
+}
+function renderRecap(){
+  const model = MODELS.find(m=>m.id===state.modelId);
+  const cat = model ? CATEGORIES.find(c=>c.id===model.cat) : null;
+  const box = document.getElementById('recapBox');
+  const total = computeTotal();
+  const avance = total*0.3;
+  box.innerHTML = `
+    <div class="recap-row"><span class="k">Catégorie</span><span class="v">${cat?cat.label:'—'}</span></div>
+    <div class="recap-row"><span class="k">Modèle</span><span class="v">${model?model.label:'—'}</span></div>
+    <div class="recap-row"><span class="k">Finition</span><span class="v">${model&&model.fin?FINITIONS.find(f=>f.id===state.finition).label:'Standard'}</span></div>
+    <div class="recap-row"><span class="k">Dimensions terrain</span><span class="v">${state.dimL&&state.dimW ? state.dimL+' m × '+state.dimW+' m' : 'Non renseigné'}</span></div>
+    <div class="recap-row"><span class="k">Client</span><span class="v">${state.client.nom||'—'}</span></div>
+    <div class="recap-row"><span class="k">Téléphone</span><span class="v">${state.client.tel||'—'}</span></div>
+    <div class="recap-row"><span class="k">Délai souhaité</span><span class="v">${state.client.delai}</span></div>
+  `;
+  document.getElementById('recapAvance').textContent = FCFA(avance);
+  document.getElementById('recapTotal').textContent = FCFA(total);
+}
+function goToStep(n){
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.toggle('active', parseInt(p.dataset.step)===n));
+  state.step = n;
+  renderWizardProgress();
+  document.getElementById('btnPrev').disabled = n===1;
+  document.getElementById('btnNext').textContent = n===5 ? 'Aller au paiement →' : 'Suivant →';
+  if(n===5){ renderRecap(); }
+}
+function wizardNext(){
+  if(state.step===1 && !state.category){ return; }
+  if(state.step===2 && !state.modelId){ return; }
+  if(state.step===4){
+    state.client.nom = document.getElementById('cliNom').value.trim();
+    state.client.tel = document.getElementById('cliTel').value.trim();
+    state.client.mail = document.getElementById('cliMail').value.trim();
+    state.client.ville = document.getElementById('cliVille').value.trim();
+    state.client.adresse = document.getElementById('cliAdresse').value.trim();
+    state.client.delai = document.getElementById('cliDelai').value;
+    const err = document.getElementById('step4Error');
+    if(!state.client.nom || !state.client.tel){ err.style.display='block'; return; }
+    err.style.display='none';
+  }
+  if(state.step===5){
+    updatePaymentSummary();
+    document.getElementById('paiement').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  goToStep(Math.min(5, state.step+1));
+}
+function wizardPrev(){ goToStep(Math.max(1, state.step-1)); }
+
+/* =========================================================
+   PAIEMENT
+   ========================================================= */
+const OPERATORS = [
+  {id:'mtn',label:'MTN MoMo',color:'#FFCB05'},
+  {id:'moov',label:'Moov Money',color:'#FF6600'},
+  {id:'celtiis',label:'Celtiis Cash',color:'#1B3A5C'}
+];
+function renderOperators(){
+  const wrap = document.getElementById('operatorGrid');
+  wrap.innerHTML = OPERATORS.map(o=>`
+    <div class="operator ${state.operator===o.id?'selected':''}" onclick="selectOperator('${o.id}')">
+      <div class="dotc" style="background:${o.color}"></div>${o.label}
+    </div>`).join('');
+}
+function selectOperator(id){ state.operator=id; renderOperators(); }
+function renderAmountToggle(){
+  const total = computeTotal();
+  const wrap = document.getElementById('amountToggle');
+  wrap.innerHTML = `
+    <div class="amt-opt ${state.payMode==='avance'?'selected':''}" onclick="selectPayMode('avance')">Avance (30%)<span class="big mono">${FCFA(total*0.3)}</span></div>
+    <div class="amt-opt ${state.payMode==='total'?'selected':''}" onclick="selectPayMode('total')">Montant total<span class="big mono">${FCFA(total)}</span></div>`;
+}
+function selectPayMode(mode){ state.payMode=mode; renderAmountToggle(); updatePaymentSummary(); }
+function updatePaymentSummary(){
+  const model = MODELS.find(m=>m.id===state.modelId);
+  const total = computeTotal();
+  document.getElementById('paySummaryModel').textContent = model ? model.label : 'Aucun modèle choisi';
+  const amount = state.payMode==='avance' ? total*0.3 : total;
+  document.getElementById('paySummaryAmount').textContent = FCFA(amount);
+  renderAmountToggle();
+}
+function processPayment(){
+  const tel = document.getElementById('payTel').value.trim();
+  if(!state.operator || !tel || !state.modelId){
+    alert("Merci de choisir un modèle (étape 5), un opérateur et de saisir votre numéro Mobile Money.");
+    return;
+  }
+  document.getElementById('payBtnLabel').style.display='none';
+  document.getElementById('paySpinner').style.display='inline-block';
+  setTimeout(()=>{
+    document.getElementById('payBtnLabel').style.display='inline';
+    document.getElementById('paySpinner').style.display='none';
+    document.getElementById('paySummaryDefault').style.display='none';
+    document.getElementById('confirmBox').style.display='block';
+    document.getElementById('payRef').textContent = 'REF-' + Math.floor(100000+Math.random()*900000);
+  }, 1800);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+document.getElementById('dimL').addEventListener('input', updateSuperficie);
+document.getElementById('dimW').addEventListener('input', updateSuperficie);
+document.getElementById('topoFile').addEventListener('change', function(){
+  const drop = document.getElementById('fileDrop');
+  if(this.files.length){ drop.textContent = 'Fichier joint : ' + this.files[0].name; drop.classList.add('has-file'); }
+});
+
+renderCatalogFilters();
+renderModelGrid('Tous');
+renderCategoryChoices();
+renderSubtypeList();
+renderWizardProgress();
+goToStep(1);
+renderOperators();
+renderAmountToggle();
+</script>
+</body>
+</html>
